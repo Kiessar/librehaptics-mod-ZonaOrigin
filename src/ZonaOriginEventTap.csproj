@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>ZonaOriginEventTap</AssemblyName>
+    <RootNamespace>EventForge</RootNamespace>
+    <Version>0.1.0-beta</Version>
+    <NoWarn>CS0436;CS0169;CS0649</NoWarn>
+    <GameDir Condition="'$(GameDir)' == ''">$(EVENTFORGE_GAME_DIR)</GameDir>
+    <Variant Condition="'$(Variant)' == ''">LhNative</Variant>
+    <DefineConstants Condition="'$(Variant)' == 'LibreHaptics'">$(DefineConstants);VARIANT_LH</DefineConstants>
+    <DefineConstants Condition="'$(Variant)' == 'TrueGear'">$(DefineConstants);VARIANT_TG</DefineConstants>
+    <DefineConstants Condition="'$(Variant)' == 'LhNative'">$(DefineConstants);VARIANT_LHNATIVE</DefineConstants>
+    <EventForgeOut>$(MSBuildProjectDirectory)/dist/$(Variant)/ZonaOriginEventTap.dll</EventForgeOut>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(GameDir)\BepInEx\core\BepInEx.Core.dll;$(GameDir)\BepInEx\core\BepInEx.Unity.IL2CPP.dll;$(GameDir)\BepInEx\core\BepInEx.Unity.Common.dll;$(GameDir)\BepInEx\core\Il2CppInterop.Runtime.dll;$(GameDir)\BepInEx\core\0Harmony.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(GameDir)\BepInEx\interop\*.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="EventForgeCopy" AfterTargets="Build">
+    <MakeDir Directories="$([System.IO.Path]::GetDirectoryName('$(EventForgeOut)'))" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(EventForgeOut)" />
+  </Target>
+</Project>

@@ -1,0 +1,89 @@
+{
+ "out_dir": ".",
+ "name": "ZonaOriginEventTap",
+ "guid": "dev.chris.eventforge.zonaorigin",
+ "variant": "LhNative",
+ "game": "zona_origin",
+ "unity": "il2cpp",
+ "active_game": "pc-ZonaOrigin",
+ "managed_dir": "",
+ "events": [
+  {
+   "index": 0,
+   "id": "Health.ApplyDamage",
+   "category": "damage",
+   "score": 0.95,
+   "tier": ""
+  },
+  {
+   "index": 1,
+   "id": "Health.Heal",
+   "category": "item",
+   "score": 0.82,
+   "tier": ""
+  },
+  {
+   "index": 2,
+   "id": "DamageAIByExplosion.Explode",
+   "category": "impact",
+   "score": 0.8,
+   "tier": ""
+  },
+  {
+   "index": 3,
+   "id": "EmeraldAI.Example.EmeraldAIPlayerHealth.PlayerDeath",
+   "category": "death",
+   "score": 0.8,
+   "tier": ""
+  },
+  {
+   "index": 4,
+   "id": "TacticalAI.AnimationScript.PlayReloadAnimation",
+   "category": "combat",
+   "score": 0.78,
+   "tier": ""
+  },
+  {
+   "index": 5,
+   "id": "TacticalAI.GunScript.FireOneGrenade",
+   "category": "combat",
+   "score": 0.76,
+   "tier": ""
+  },
+  {
+   "index": 6,
+   "id": "Biostart.Character.FirstPersonController.Shoot",
+   "category": "combat",
+   "score": 0.64,
+   "tier": ""
+  }
+ ],
+ "player": {
+  "type": "EmeraldAINonAIDamage",
+  "namespace": "EmeraldAI",
+  "full_name": "EmeraldAI.EmeraldAINonAIDamage",
+  "assembly": "Assembly-CSharp.dll",
+  "score": 0.7,
+  "hp_fields": [
+   "Health"
+  ],
+  "damage_methods": [
+   "SendNonAIDamage",
+   "DefaultDamage"
+  ]
+ },
+ "runtime_files": [
+  "Evt.cs",
+  "Expr.cs",
+  "JsonShim.cs",
+  "LhClient.cs",
+  "Mapping.cs",
+  "NativeMapping.cs",
+  "NativeSink.cs",
+  "Protocol.cs",
+  "Runtime.cs",
+  "Sink.cs"
+ ],
+ "build": "dotnet build ZonaOriginEventTap.csproj -c Release -p:Variant=LhNative",
+ "dll": "dist/LhNative/ZonaOriginEventTap.dll"
+}

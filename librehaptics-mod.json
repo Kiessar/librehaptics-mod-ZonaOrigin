@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 3,
+  "id": "pc-ZonaOrigin",
+  "name": "Z.O.N.A: Origin",
+  "version": "0.1.0-beta",
+  "author": "Kiessar",
+  "description": "Clean-room LibreHaptics haptics for Z.O.N.A: Origin (Steam appid 2539520, Unity IL2CPP). EventForge-generated BepInEx plugin speaking the LH Native ABI (64-byte packets, UDP 127.0.0.1:19800 + SHM). 7 hooks, 7 LHFX rules, 7 effect tags: Player damage, Player death, Heal, Gun fire, Weapon reload, Explosion, Grenade thrown",
+  "protocols": [
+    "LH Native"
+  ],
+  "categories": [
+    "pcvr"
+  ],
+  "targets": {
+    "pcvr": {
+      "steamAppId": 2539520,
+      "steamFolderName": "ZONAORIGIN",
+      "executableNames": [
+        "ZONAORIGIN.exe"
+      ],
+      "protonSupport": "proton",
+      "installPathHints": [
+        "steamapps/common/ZONAORIGIN"
+      ],
+      "releaseUrl": "https://github.com/Kiessar/librehaptics-mod-ZonaOrigin/releases",
+      "modLoader": "bepinex",
+      "note": "EventForge BepInEx 6 (IL2CPP) plugin speaking the LH Native ABI (64-byte packets, UDP 127.0.0.1:19800 + Windows SHM ring; SendSetActiveGame at startup; FNV-1a effect_hash per effect tag so .lhfxpack overrides work). 7 hooks, 7 LHFX rules. Requires BepInEx 6.0.0-be.788 in the game folder with BepInEx/interop generated (offline interop build); the zip carries only ZonaOriginEventTap.dll, dropped into BepInEx/plugins. Transport.Host/Port/UseSharedMemory/ActiveGame and the mapping path live in BepInEx/config/dev.chris.eventforge.zonaorigin.cfg.",
+      "detection": {
+        "matchMode": "all",
+        "versionSource": "auto",
+        "rules": [
+          {
+            "type": "file",
+            "path": "BepInEx/plugins",
+            "fileName": "ZonaOriginEventTap.dll"
+          }
+        ]
+      },
+      "install": {
+        "steps": [
+          {
+            "kind": "mod_zip",
+            "fileName": "ZonaOriginEventTap-0.1.0-beta.zip",
+            "assetPattern": "ZonaOriginEventTap-*.zip",
+            "targetPath": "BepInEx/plugins",
+            "writeVersionMarker": false,
+            "downloadUrl": "https://github.com/Kiessar/librehaptics-mod-ZonaOrigin/releases/download/v0.1.0-beta/ZonaOriginEventTap-0.1.0-beta.zip",
+            "sha256": "15886d28e9946cabef94196fb14ad28e51377e9e4c208f31faf2315e4811944a",
+            "version": "0.1.0-beta"
+          }
+        ]
+      },
+      "uninstall": {
+        "uninstallApk": false,
+        "removeLocalPack": true,
+        "deleteTrackedFiles": true,
+        "deleteFiles": [
+          {
+            "path": "BepInEx/plugins",
+            "fileName": "ZonaOriginEventTap.dll"
+          }
+        ],
+        "deleteFolders": [
+          "BepInEx/config/EventForge/ZonaOriginEventTap"
+        ]
+      }
+    }
+  }
+}
